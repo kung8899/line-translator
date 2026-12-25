@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>雙語翻譯小幫手</title>
-  <meta property="og:title" content="雙語翻譯小幫手 / Penerjemah / Translator" />
+  <title>移工翻譯小幫手</title>
+  <meta property="og:title" content="移工翻譯小幫手 / Penerjemah / Translator" />
   <meta property="og:description" content="點擊開啟即時雙向語音文字翻譯" />
   <meta property="og:type" content="website" />
   <script>document.write('<scr'+'ipt src="https://'+'static.line-scdn.net'+'/liff/edge/2/sdk.js"></scr'+'ipt>');</script>
@@ -12,14 +12,14 @@
     body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:6px 10px;background:#f4f6f8;margin:0}
     .locked-header{text-align:center;font-size:13px;font-weight:bold;color:#06C755;background:#fff;padding:4px;border-radius:6px;margin-bottom:5px;border:1px solid #d0e8d8;display:none}
     .mode-group{display:flex;gap:4px;margin-bottom:5px;background:#e0e4e8;padding:2px;border-radius:6px}
-    .mode-btn{flex:1;padding:5px 2px;font-size:12px;border:none;background:transparent;color:#555;border-radius:5px;cursor:pointer;font-weight:bold}
+    .mode-btn{flex:1;padding:6px 2px;font-size:12px;border:none;background:transparent;color:#555;border-radius:5px;cursor:pointer;font-weight:bold}
     .mode-btn.active{background:#1a73e8;color:#fff}
-    .lang-group{display:flex;gap:4px;margin-bottom:5px}
+    .lang-group{display:flex;gap:4px;margin-bottom:6px}
     .lang-btn{flex:1;padding:5px 1px;font-size:12px;border:1.5px solid #06C755;background:#fff;color:#06C755;border-radius:5px;cursor:pointer;font-weight:bold;text-align:center;white-space:nowrap}
     .lang-btn.active{background:#06C755;color:#fff}
     .input-wrap{position:relative}
-    textarea{width:100%;height:48px;padding:6px 28px 6px 8px;font-size:14px;border-radius:6px;border:1px solid #ccc;box-sizing:border-box;resize:none;display:block}
-    .clear-btn{position:absolute;right:6px;top:6px;background:#e0e0e0;border:none;border-radius:50%;width:18px;height:18px;font-size:11px;color:#555;cursor:pointer;display:none;line-height:18px;text-align:center;padding:0}
+    textarea{width:100%;height:82px;padding:8px 30px 8px 10px;font-size:15px;border-radius:6px;border:1px solid #ccc;box-sizing:border-box;resize:none;display:block}
+    .clear-btn{position:absolute;right:6px;top:6px;background:#e0e0e0;border:none;border-radius:50%;width:20px;height:20px;font-size:11px;color:#555;cursor:pointer;display:none;line-height:20px;text-align:center;padding:0}
     #statusHint{font-size:11px;color:#666;margin-top:2px;height:14px;text-align:right}
     #previewBox{background:#fff;padding:7px 10px;border-radius:6px;margin-top:4px;border-left:3px solid #06C755;white-space:pre-wrap;display:none;font-size:13px;line-height:1.35;color:#333;max-height:75px;overflow-y:auto}
     .btn-row{display:flex;gap:6px;margin-top:6px}
@@ -31,8 +31,8 @@
 <body>
   <div class="locked-header" id="lockedHeader"></div>
   <div class="mode-group">
-    <button class="mode-btn active" id="modeToForeign" onclick="setDirection('toForeign')">🇹🇼 中文 ➔ 外文</button>
-    <button class="mode-btn" id="modeToChinese" onclick="setDirection('toChinese')">🌏 外文 ➔ 中文</button>
+    <button class="mode-btn active" id="modeToForeign" onclick="setDirection('toForeign')">🇹🇼 中文 ➔ 🇮🇩 Indonesia</button>
+    <button class="mode-btn" id="modeToChinese" onclick="setDirection('toChinese')">🇮🇩 Indonesia ➔ 🇹🇼 中文</button>
   </div>
   <div class="lang-group" id="langGroup">
     <button class="lang-btn active" id="btn-Indonesian" onclick="setLang('Indonesian',this)">🇮🇩印尼</button>
@@ -55,7 +55,7 @@
     let direction='toForeign',targetLang='Indonesian',agencyCode='',lineUserId='',finalMessage='',typingTimer=null;
     const AUTO_TRANSLATE_DELAY=2000,MY_LIFF_ID="2013414719-InVWX9V7";
     const uiText={
-      'Indonesian':{title:'🇮🇩 Bahasa Indonesia ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇮🇩 印尼文',replyTab:'🇮🇩 印尼文 ➔ 🇹🇼 中文',placeholder:'Ketik / bicara Bahasa Indonesia...',sendBtn:'Kirim (傳送)'},
+      'Indonesian':{title:'🇮🇩 Indonesia ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇮🇩 Indonesia',replyTab:'🇮🇩 Indonesia ➔ 🇹🇼 中文',placeholder:'Ketik / bicara Bahasa Indonesia...',sendBtn:'Kirim (傳送)'},
       'Tagalog':{title:'🇵🇭 Tagalog ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇵🇭 Tagalog',replyTab:'🇵🇭 Tagalog ➔ 🇹🇼 中文',placeholder:'Mag-type / magsalita ng Tagalog...',sendBtn:'Ipadala (傳送)'},
       'Vietnamese':{title:'🇻🇳 Tiếng Việt ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇻🇳 Tiếng Việt',replyTab:'🇻🇳 Tiếng Việt ➔ 🇹🇼 中文',placeholder:'Nhập / nói tiếng Việt...',sendBtn:'Gửi (傳送)'},
       'Thai':{title:'🇹🇭 ภาษาไทย ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇹🇭 ภาษาไทย',replyTab:'🇹🇭 ภาษาไทย ➔ 🇹🇼 中文',placeholder:'พิมพ์ / พูดภาษาไทย...',sendBtn:'ส่ง (傳送)'},
