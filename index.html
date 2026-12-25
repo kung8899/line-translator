@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>仲介多國語言雙向翻譯器</title>
-  <meta property="og:title" content="仲介多國語言雙向翻譯器 / Penerjemah" />
+  <meta property="og:title" content="雙語翻譯小幫手 / Penerjemah / Translator" />
   <meta property="og:description" content="點擊開啟雙向語音文字翻譯（中文 ↔ 印尼/英/菲/泰/越）" />
   <meta property="og:type" content="website" />
   <script>
@@ -13,7 +13,7 @@
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 14px; background: #f4f6f8; margin: 0; }
     .mode-group { display: flex; gap: 8px; margin-bottom: 12px; background: #e0e4e8; padding: 4px; border-radius: 10px; }
-    .mode-btn { flex: 1; padding: 10px; font-size: 15px; border: none; background: transparent; color: #555; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .mode-btn { flex: 1; padding: 10px 6px; font-size: 14px; border: none; background: transparent; color: #555; border-radius: 8px; cursor: pointer; font-weight: bold; }
     .mode-btn.active { background: #1a73e8; color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
     .lang-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .lang-btn { flex: 1 1 30%; padding: 9px 4px; font-size: 14px; border: 2px solid #06C755; background: white; color: #06C755; border-radius: 8px; cursor: pointer; font-weight: bold; text-align: center; }
@@ -35,29 +35,29 @@
   <!-- 雙向模式切換 -->
   <div class="mode-group">
     <button class="mode-btn active" id="modeToForeign" onclick="setDirection('toForeign')">🇹🇼 中文 ➔ 外文</button>
-    <button class="mode-btn" id="modeToChinese" onclick="setDirection('toChinese')">🌏 外文 ➔ 中文 (Reply)</button>
+    <button class="mode-btn" id="modeToChinese" onclick="setDirection('toChinese')">🌏 外文 ➔ 中文</button>
   </div>
 
   <!-- 語言選擇 -->
   <div class="lang-group">
-    <button class="lang-btn active" onclick="setLang('Indonesian', this)">🇮🇩 印尼文</button>
-    <button class="lang-btn" onclick="setLang('English', this)">🇺🇸 英文</button>
-    <button class="lang-btn" onclick="setLang('Tagalog', this)">🇵🇭 菲律賓</button>
-    <button class="lang-btn" onclick="setLang('Thai', this)">🇹🇭 泰國文</button>
-    <button class="lang-btn" onclick="setLang('Vietnamese', this)">🇻🇳 越南文</button>
+    <button class="lang-btn active" id="btn-Indonesian" onclick="setLang('Indonesian', this)">🇮🇩 印尼文</button>
+    <button class="lang-btn" id="btn-English" onclick="setLang('English', this)">🇺🇸 英文</button>
+    <button class="lang-btn" id="btn-Tagalog" onclick="setLang('Tagalog', this)">🇵🇭 菲律賓</button>
+    <button class="lang-btn" id="btn-Thai" onclick="setLang('Thai', this)">🇹🇭 泰國文</button>
+    <button class="lang-btn" id="btn-Vietnamese" onclick="setLang('Vietnamese', this)">🇻🇳 越南文</button>
   </div>
 
   <div class="tool-bar">
-    <button class="paste-btn" onclick="pasteAndTranslate()">📋 貼上並直接翻譯</button>
+    <button class="paste-btn" id="pasteBtn" onclick="pasteAndTranslate()">📋 貼上並直接翻譯</button>
   </div>
 
   <textarea id="textInput" placeholder="請輸入中文，或點擊鍵盤麥克風直接講話..."></textarea>
-  <button id="translateBtn" class="action-btn" onclick="doTranslate()">產生翻譯預覽 (Translate)</button>
+  <button id="translateBtn" class="action-btn" onclick="doTranslate()">產生翻譯預覽</button>
 
   <div id="previewBox"></div>
   <div class="btn-row">
-    <button id="copyBtn" class="action-btn" onclick="copyText()">複製文字</button>
-    <button id="sendBtn" class="action-btn" onclick="sendToChat()">傳送到聊天室 (Send)</button>
+    <button id="copyBtn" class="action-btn" onclick="copyText()">複製</button>
+    <button id="sendBtn" class="action-btn" onclick="sendToChat()">傳送到聊天室</button>
   </div>
 
   <script>
@@ -67,26 +67,98 @@
 
     const MY_LIFF_ID = "2013414719-InVWX9V7";
 
+    // 各國移工母語介面文字庫
+    const uiText = {
+      'Indonesian': {
+        replyTab: '🇮🇩 印尼文 ➔ 中文',
+        placeholder: 'Ketik atau bicara Bahasa Indonesia di sini...',
+        transBtn: 'Terjemahkan (翻譯)',
+        sendBtn: 'Kirim ke Chat (傳送)',
+        pasteBtn: '📋 Tempel & Terjemahkan (貼上)'
+      },
+      'Tagalog': {
+        replyTab: '🇵🇭 菲律賓 ➔ 中文',
+        placeholder: 'Mag-type o magsalita ng Tagalog dito...',
+        transBtn: 'Isalin (翻譯)',
+        sendBtn: 'Ipadala sa Chat (傳送)',
+        pasteBtn: '📋 I-paste at Isalin (貼上)'
+      },
+      'Vietnamese': {
+        replyTab: '🇻🇳 越南文 ➔ 中文',
+        placeholder: 'Nhập hoặc nói tiếng Việt tại đây...',
+        transBtn: 'Dịch sang tiếng Trung (翻譯)',
+        sendBtn: 'Gửi vào Chat (傳送)',
+        pasteBtn: '📋 Dán & Dịch (貼上)'
+      },
+      'Thai': {
+        replyTab: '🇹🇭 泰國文 ➔ 中文',
+        placeholder: 'พิมพ์หรือพูดภาษาไทยที่นี่...',
+        transBtn: 'แปลเป็นภาษาจีน (翻譯)',
+        sendBtn: 'ส่งเข้าแชท (傳送)',
+        pasteBtn: '📋 วางและแปล (貼上)'
+      },
+      'English': {
+        replyTab: '🇺🇸 English ➔ 中文',
+        placeholder: 'Type or speak English here...',
+        transBtn: 'Translate to Chinese',
+        sendBtn: 'Send to Chat',
+        pasteBtn: '📋 Paste & Translate'
+      }
+    };
+
     window.onload = function() {
       if (typeof liff !== 'undefined') {
         liff.init({ liffId: MY_LIFF_ID }).catch(err => console.error(err));
       }
+
+      // 讀取網址參數 ?lang=xx，自動鎖定移工母語並切換為回覆模式
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramLang = urlParams.get('lang');
+      const codeMap = {
+        'id': 'Indonesian',
+        'en': 'English',
+        'tl': 'Tagalog',
+        'th': 'Thai',
+        'vi': 'Vietnamese'
+      };
+
+      if (paramLang && codeMap[paramLang]) {
+        const mappedLang = codeMap[paramLang];
+        const btn = document.getElementById('btn-' + mappedLang);
+        setLang(mappedLang, btn);
+        setDirection('toChinese'); // 自動切換為「外文 ➔ 中文」讓移工直接打字回覆
+      }
     };
+
+    function updateLabels() {
+      const t = uiText[targetLang];
+      document.getElementById('modeToChinese').innerText = t.replyTab;
+
+      if (direction === 'toForeign') {
+        document.getElementById('textInput').placeholder = "請輸入中文，或點擊鍵盤麥克風直接講話...";
+        document.getElementById('translateBtn').innerText = "產生翻譯預覽";
+        document.getElementById('sendBtn').innerText = "傳送到聊天室";
+        document.getElementById('pasteBtn').innerText = "📋 貼上並直接翻譯";
+      } else {
+        document.getElementById('textInput').placeholder = t.placeholder;
+        document.getElementById('translateBtn').innerText = t.transBtn;
+        document.getElementById('sendBtn').innerText = t.sendBtn;
+        document.getElementById('pasteBtn').innerText = t.pasteBtn;
+      }
+    }
 
     function setDirection(dir) {
       direction = dir;
       document.getElementById('modeToForeign').classList.toggle('active', dir === 'toForeign');
       document.getElementById('modeToChinese').classList.toggle('active', dir === 'toChinese');
-      const input = document.getElementById('textInput');
-      input.placeholder = dir === 'toForeign'
-        ? "請輸入中文，或點擊鍵盤麥克風直接講話..."
-        : "貼上移工訊息，或請移工直接輸入/語音講母語...";
+      updateLabels();
     }
 
     function setLang(lang, btn) {
       targetLang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
+      updateLabels();
     }
 
     async function pasteAndTranslate() {
@@ -105,7 +177,7 @@
       if (!text) return alert("請先輸入或貼上文字！");
 
       const btn = document.getElementById('translateBtn');
-      btn.innerText = "AI 翻譯中...";
+      btn.innerText = "翻譯中 / Translating...";
       btn.disabled = true;
 
       try {
@@ -128,14 +200,14 @@
       } catch (e) {
         alert("發生錯誤：" + e.message);
       } finally {
-        btn.innerText = "重新翻譯 (Translate)";
+        updateLabels();
         btn.disabled = false;
       }
     }
 
     function copyText() {
       navigator.clipboard.writeText(finalMessage).then(() => {
-        alert("已複製雙語內容！");
+        alert("已複製！");
       });
     }
 
