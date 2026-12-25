@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仲介雙語小幫手</title>
+  <script>
+    document.write('<scr' + 'ipt src="https://' + 'static.line-scdn.net' + '/liff/edge/2/sdk.js"></scr' + 'ipt>');
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; background: #f4f6f8; margin: 0; }
+    .lang-group { display: flex; gap: 10px; margin-bottom: 12px; }
+    .lang-btn { flex: 1; padding: 12px; font-size: 16px; border: 2px solid #06C755; background: white; color: #06C755; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .lang-btn.active { background: #06C755; color: white; }
+    textarea { width: 100%; height: 100px; padding: 12px; font-size: 16px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; resize: none; }
+    .action-btn { width: 100%; padding: 14px; font-size: 17px; border: none; border-radius: 8px; margin-top: 10px; cursor: pointer; font-weight: bold; }
+    #translateBtn { background: #1a73e8; color: white; }
+    #translateBtn:disabled { background: #9aa0a6; }
+    #sendBtn { background: #06C755; color: white; display: none; }
+    #previewBox { background: white; padding: 14px; border-radius: 8px; margin-top: 12px; border-left: 4px solid #06C755; white-space: pre-wrap; display: none; font-size: 15px; line-height: 1.5; color: #333; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+
+  <div class="lang-group">
+    <button class="lang-btn active" onclick="setLang('Indonesian', this)">🇮🇩 印尼文</button>
+    <button class="lang-btn" onclick="setLang('Tagalog', this)">🇵🇭 菲律賓文</button>
+  </div>
+
+  <textarea id="chineseInput" placeholder="請輸入中文，或點擊鍵盤麥克風直接講話..."></textarea>
+  <button id="translateBtn" class="action-btn" onclick="doTranslate()">產生翻譯預覽</button>
+
+  <div id="previewBox"></div>
+  <button id="sendBtn" class="action-btn" onclick="sendToChat()">傳送到聊天室</button>
+
+  <script>
+    let targetLang = 'Indonesian';
+    let finalMessage = '';
+
+    // ⚠️ 請替換下方引號內的文字為您的真實 LIFF ID
+    const MY_LIFF_ID = "2013414719-vBKtltnt";
+
+    window.onload = function() {
+      if (typeof liff === 'undefined') {
+        alert("LINE SDK 載入失敗，請檢查網路連線");
+        return;
+      }
+      liff.init({ liffId: MY_LIFF_ID }).catch(err => {
+        alert("LIFF 初始化失敗，請確認 LIFF ID 是否正確：" + err);
+      });
+    };
+
+    function setLang(lang, btn) {
+      targetLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    async function doTranslate() {
+      const text = document.getElementById('chineseInput').value.trim();
+      if (!text) return alert("請先輸入或說出中文！");
+
+      const btn = document.getElementById('translateBtn');
+      btn.innerText = "AI 翻譯中...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/translate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: text, targetLang: targetLang })
+        });
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.error || "翻譯失敗");
+
+        finalMessage = `${text}\n------------------\n${data.translatedText}`;
+
+        const preview = document.getElementById('previewBox');
+        preview.innerText = finalMessage;
+        preview.style.display = 'block';
+        document.getElementById('sendBtn').style.display = 'block';
+      } catch (e) {
+        alert("發生錯誤：" + e.message);
+      } finally {
+        btn.innerText = "重新翻譯";
+        btn.disabled = false;
+      }
+    }
+
+    function sendToChat() {
+      if (!liff.isInClient()) {
+        return alert("請在手機版 LINE 聊天室中開啟此連結才能直接傳送！");
+      }
+      liff.sendMessages([{ type: 'text', text: finalMessage }])
+        .then(() => liff.closeWindow())
+        .catch(err => alert("傳送失敗：" + err));
+    }
+  </script>
+</body>
+</html>
