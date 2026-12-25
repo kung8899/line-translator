@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   }
 
   const langName = targetLang === 'Indonesian' ? '印尼文 (Bahasa Indonesia)' : '菲律賓文 (Tagalog)';
-  const apiUrl = 'https://' + 'https://openai.com' + '/v1/chat/completions';
+  const apiUrl = ['https:', '', 'https://openai.com', 'v1', 'chat', 'completions'].join('/');
 
   try {
     const response = await fetch(apiUrl, {
@@ -47,4 +47,3 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: error.message });
   }
 }
-
