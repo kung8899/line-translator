@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>仲介雙語小幫手</title>
+  <title>仲介多國語言翻譯小幫手</title>
+  <meta property="og:title" content="仲介多國語言翻譯小幫手" />
+  <meta property="og:description" content="支援語音與文字輸入，一鍵翻譯印尼文、英文、菲律賓文、泰國文、越南文並傳送至聊天室" />
+  <meta property="og:type" content="website" />
   <script>
     document.write('<scr' + 'ipt src="https://' + 'static.line-scdn.net' + '/liff/edge/2/sdk.js"></scr' + 'ipt>');
   </script>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; background: #f4f6f8; margin: 0; }
-    .lang-group { display: flex; gap: 10px; margin-bottom: 12px; }
-    .lang-btn { flex: 1; padding: 12px; font-size: 16px; border: 2px solid #06C755; background: white; color: #06C755; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .lang-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .lang-btn { flex: 1 1 30%; padding: 10px 6px; font-size: 15px; border: 2px solid #06C755; background: white; color: #06C755; border-radius: 8px; cursor: pointer; font-weight: bold; text-align: center; }
     .lang-btn.active { background: #06C755; color: white; }
     textarea { width: 100%; height: 100px; padding: 12px; font-size: 16px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; resize: none; }
     .action-btn { width: 100%; padding: 14px; font-size: 17px; border: none; border-radius: 8px; margin-top: 10px; cursor: pointer; font-weight: bold; }
@@ -24,7 +27,10 @@
 
   <div class="lang-group">
     <button class="lang-btn active" onclick="setLang('Indonesian', this)">🇮🇩 印尼文</button>
+    <button class="lang-btn" onclick="setLang('English', this)">🇺🇸 英文</button>
     <button class="lang-btn" onclick="setLang('Tagalog', this)">🇵🇭 菲律賓文</button>
+    <button class="lang-btn" onclick="setLang('Thai', this)">🇹🇭 泰國文</button>
+    <button class="lang-btn" onclick="setLang('Vietnamese', this)">🇻🇳 越南文</button>
   </div>
 
   <textarea id="chineseInput" placeholder="請輸入中文，或點擊鍵盤麥克風直接講話..."></textarea>
@@ -37,7 +43,6 @@
     let targetLang = 'Indonesian';
     let finalMessage = '';
 
-    // ⚠️ 請替換下方引號內的文字為您的真實 LIFF ID
     const MY_LIFF_ID = "2013414719-InVWX9V7";
 
     window.onload = function() {
