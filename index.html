@@ -9,21 +9,21 @@
   <meta property="og:type" content="website" />
   <script>document.write('<scr'+'ipt src="https://'+'static.line-scdn.net'+'/liff/edge/2/sdk.js"></scr'+'ipt>');</script>
   <style>
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:10px 12px;background:#f4f6f8;margin:0}
-    .locked-header{text-align:center;font-size:15px;font-weight:bold;color:#06C755;background:#fff;padding:7px;border-radius:8px;margin-bottom:8px;border:1px solid #d0e8d8;display:none}
-    .mode-group{display:flex;gap:6px;margin-bottom:8px;background:#e0e4e8;padding:3px;border-radius:8px}
-    .mode-btn{flex:1;padding:7px 4px;font-size:13px;border:none;background:transparent;color:#555;border-radius:6px;cursor:pointer;font-weight:bold}
-    .mode-btn.active{background:#1a73e8;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
-    .lang-group{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
-    .lang-btn{flex:1 1 30%;padding:6px 2px;font-size:13px;border:1.5px solid #06C755;background:#fff;color:#06C755;border-radius:6px;cursor:pointer;font-weight:bold;text-align:center}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:6px 10px;background:#f4f6f8;margin:0}
+    .locked-header{text-align:center;font-size:13px;font-weight:bold;color:#06C755;background:#fff;padding:4px;border-radius:6px;margin-bottom:5px;border:1px solid #d0e8d8;display:none}
+    .mode-group{display:flex;gap:4px;margin-bottom:5px;background:#e0e4e8;padding:2px;border-radius:6px}
+    .mode-btn{flex:1;padding:5px 2px;font-size:12px;border:none;background:transparent;color:#555;border-radius:5px;cursor:pointer;font-weight:bold}
+    .mode-btn.active{background:#1a73e8;color:#fff}
+    .lang-group{display:flex;gap:4px;margin-bottom:5px}
+    .lang-btn{flex:1;padding:5px 1px;font-size:12px;border:1.5px solid #06C755;background:#fff;color:#06C755;border-radius:5px;cursor:pointer;font-weight:bold;text-align:center;white-space:nowrap}
     .lang-btn.active{background:#06C755;color:#fff}
     .input-wrap{position:relative}
-    textarea{width:100%;height:68px;padding:8px 34px 8px 10px;font-size:15px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;resize:none;display:block}
-    .clear-btn{position:absolute;right:8px;top:8px;background:#e0e0e0;border:none;border-radius:50%;width:22px;height:22px;font-size:12px;color:#555;cursor:pointer;display:none;line-height:22px;text-align:center;padding:0}
-    #statusHint{font-size:12px;color:#666;margin-top:4px;height:16px;text-align:right}
-    #previewBox{background:#fff;padding:10px 12px;border-radius:8px;margin-top:6px;border-left:4px solid #06C755;white-space:pre-wrap;display:none;font-size:14px;line-height:1.4;color:#333;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-    .btn-row{display:flex;gap:8px;margin-top:8px}
-    .action-btn{padding:11px;font-size:15px;border:none;border-radius:8px;cursor:pointer;font-weight:bold}
+    textarea{width:100%;height:48px;padding:6px 28px 6px 8px;font-size:14px;border-radius:6px;border:1px solid #ccc;box-sizing:border-box;resize:none;display:block}
+    .clear-btn{position:absolute;right:6px;top:6px;background:#e0e0e0;border:none;border-radius:50%;width:18px;height:18px;font-size:11px;color:#555;cursor:pointer;display:none;line-height:18px;text-align:center;padding:0}
+    #statusHint{font-size:11px;color:#666;margin-top:2px;height:14px;text-align:right}
+    #previewBox{background:#fff;padding:7px 10px;border-radius:6px;margin-top:4px;border-left:3px solid #06C755;white-space:pre-wrap;display:none;font-size:13px;line-height:1.35;color:#333;max-height:75px;overflow-y:auto}
+    .btn-row{display:flex;gap:6px;margin-top:6px}
+    .action-btn{padding:8px;font-size:14px;border:none;border-radius:6px;cursor:pointer;font-weight:bold}
     #sendBtn{flex:2.5;background:#06C755;color:#fff;display:none}
     #copyBtn{flex:1;background:#5f6368;color:#fff;display:none}
   </style>
@@ -35,14 +35,14 @@
     <button class="mode-btn" id="modeToChinese" onclick="setDirection('toChinese')">🌏 外文 ➔ 中文</button>
   </div>
   <div class="lang-group" id="langGroup">
-    <button class="lang-btn active" id="btn-Indonesian" onclick="setLang('Indonesian',this)">🇮🇩 印尼文</button>
-    <button class="lang-btn" id="btn-English" onclick="setLang('English',this)">🇺🇸 英文</button>
-    <button class="lang-btn" id="btn-Tagalog" onclick="setLang('Tagalog',this)">🇵🇭 菲律賓</button>
-    <button class="lang-btn" id="btn-Thai" onclick="setLang('Thai',this)">🇹🇭 泰國文</button>
-    <button class="lang-btn" id="btn-Vietnamese" onclick="setLang('Vietnamese',this)">🇻🇳 越南文</button>
+    <button class="lang-btn active" id="btn-Indonesian" onclick="setLang('Indonesian',this)">🇮🇩印尼</button>
+    <button class="lang-btn" id="btn-English" onclick="setLang('English',this)">🇺🇸英文</button>
+    <button class="lang-btn" id="btn-Tagalog" onclick="setLang('Tagalog',this)">🇵🇭菲律賓</button>
+    <button class="lang-btn" id="btn-Thai" onclick="setLang('Thai',this)">🇹🇭泰國</button>
+    <button class="lang-btn" id="btn-Vietnamese" onclick="setLang('Vietnamese',this)">🇻🇳越南</button>
   </div>
   <div class="input-wrap">
-    <textarea id="textInput" oninput="handleTyping()" placeholder="請輸入中文，或點擊鍵盤麥克風講話（停頓自動翻譯）..."></textarea>
+    <textarea id="textInput" oninput="handleTyping()" placeholder="輸入或講中文（停頓2秒自動翻譯）..."></textarea>
     <button class="clear-btn" id="clearBtn" onclick="clearInput()">✕</button>
   </div>
   <div id="statusHint"></div>
@@ -55,11 +55,11 @@
     let direction='toForeign',targetLang='Indonesian',agencyCode='',lineUserId='',finalMessage='',typingTimer=null;
     const AUTO_TRANSLATE_DELAY=2000,MY_LIFF_ID="2013414719-InVWX9V7";
     const uiText={
-      'Indonesian':{title:'🇮🇩 Bahasa Indonesia ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇮🇩 印尼文',replyTab:'🇮🇩 印尼文 ➔ 🇹🇼 中文',placeholder:'Ketik atau bicara Bahasa Indonesia (otomatis diterjemahkan)...',sendBtn:'Kirim ke Chat (傳送)'},
-      'Tagalog':{title:'🇵🇭 Tagalog ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇵🇭 Tagalog',replyTab:'🇵🇭 Tagalog ➔ 🇹🇼 中文',placeholder:'Mag-type o magsalita ng Tagalog (awtomatikong isasalin)...',sendBtn:'Ipadala sa Chat (傳送)'},
-      'Vietnamese':{title:'🇻🇳 Tiếng Việt ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇻🇳 Tiếng Việt',replyTab:'🇻🇳 Tiếng Việt ➔ 🇹🇼 中文',placeholder:'Nhập hoặc nói tiếng Việt (tự động dịch)...',sendBtn:'Gửi vào Chat (傳送)'},
-      'Thai':{title:'🇹🇭 ภาษาไทย ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇹🇭 ภาษาไทย',replyTab:'🇹🇭 ภาษาไทย ➔ 🇹🇼 中文',placeholder:'พิมพ์หรือพูดภาษาไทย (แปลอัตโนมัติ)...',sendBtn:'ส่งเข้าแชท (傳送)'},
-      'English':{title:'🇺🇸 English ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇺🇸 English',replyTab:'🇺🇸 English ➔ 🇹🇼 中文',placeholder:'Type or speak English (auto-translates)...',sendBtn:'Send to Chat'}
+      'Indonesian':{title:'🇮🇩 Bahasa Indonesia ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇮🇩 印尼文',replyTab:'🇮🇩 印尼文 ➔ 🇹🇼 中文',placeholder:'Ketik / bicara Bahasa Indonesia...',sendBtn:'Kirim (傳送)'},
+      'Tagalog':{title:'🇵🇭 Tagalog ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇵🇭 Tagalog',replyTab:'🇵🇭 Tagalog ➔ 🇹🇼 中文',placeholder:'Mag-type / magsalita ng Tagalog...',sendBtn:'Ipadala (傳送)'},
+      'Vietnamese':{title:'🇻🇳 Tiếng Việt ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇻🇳 Tiếng Việt',replyTab:'🇻🇳 Tiếng Việt ➔ 🇹🇼 中文',placeholder:'Nhập / nói tiếng Việt...',sendBtn:'Gửi (傳送)'},
+      'Thai':{title:'🇹🇭 ภาษาไทย ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇹🇭 ภาษาไทย',replyTab:'🇹🇭 ภาษาไทย ➔ 🇹🇼 中文',placeholder:'พิมพ์ / พูดภาษาไทย...',sendBtn:'ส่ง (傳送)'},
+      'English':{title:'🇺🇸 English ↔ 🇹🇼 中文',toForeignTab:'🇹🇼 中文 ➔ 🇺🇸 English',replyTab:'🇺🇸 English ➔ 🇹🇼 中文',placeholder:'Type or speak English...',sendBtn:'Send (傳送)'}
     };
     window.onload=async function(){
       const p=new URLSearchParams(window.location.search),pl=p.get('lang');
@@ -81,7 +81,7 @@
       document.getElementById('modeToForeign').innerText=t.toForeignTab;
       document.getElementById('modeToChinese').innerText=t.replyTab;
       if(direction==='toForeign'){
-        document.getElementById('textInput').placeholder="請輸入中文，或點擊鍵盤麥克風講話（停頓自動翻譯）...";
+        document.getElementById('textInput').placeholder="輸入或講中文（停頓2秒自動翻譯）...";
         document.getElementById('sendBtn').innerText="傳送到聊天室";
       }else{
         document.getElementById('textInput').placeholder=t.placeholder;
@@ -113,7 +113,7 @@
         document.getElementById('copyBtn').style.display='none';
         return;
       }
-      document.getElementById('statusHint').innerText="輸入停頓後自動翻譯...";
+      document.getElementById('statusHint').innerText="停頓後自動翻譯...";
       typingTimer=setTimeout(()=>doTranslate(),AUTO_TRANSLATE_DELAY);
     }
     function clearInput(){
@@ -129,7 +129,7 @@
       const tx=document.getElementById('textInput').value.trim();
       if(!tx)return;
       const h=document.getElementById('statusHint');
-      h.innerText="⏳ AI 翻譯中...";
+      h.innerText="⏳ 翻譯中...";
       try{
         const r=await fetch('/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:tx,targetLang,direction,agencyCode,lineUserId})});
         const d=await r.json();
@@ -139,10 +139,10 @@
         pv.innerText=finalMessage;pv.style.display='block';
         document.getElementById('sendBtn').style.display='block';
         document.getElementById('copyBtn').style.display='block';
-        h.innerText="✓ 翻譯完成";
+        h.innerText="✓ 完成";
       }catch(e){h.innerText="❌ "+e.message;}
     }
-    function copyText(){navigator.clipboard.writeText(finalMessage).then(()=>{document.getElementById('statusHint').innerText="✓ 已複製到剪貼簿";});}
+    function copyText(){navigator.clipboard.writeText(finalMessage).then(()=>{document.getElementById('statusHint').innerText="✓ 已複製";});}
     function sendToChat(){
       if(!liff.isInClient())return alert("請在手機版 LINE 聊天室中開啟此連結才能直接傳送！");
       liff.sendMessages([{type:'text',text:finalMessage}]).then(()=>liff.closeWindow()).catch(e=>alert("傳送失敗："+e));
