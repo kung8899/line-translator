@@ -8,7 +8,15 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: '請輸入要翻譯的文字' });
   }
 
-  const langName = targetLang === 'Indonesian' ? '印尼文 (Bahasa Indonesia)' : '菲律賓文 (Tagalog)';
+  const langMap = {
+    'Indonesian': '印尼文 (Bahasa Indonesia)',
+    'English': '英文 (English)',
+    'Tagalog': '菲律賓文 (Tagalog)',
+    'Thai': '泰國文 (ภาษาไทย)',
+    'Vietnamese': '越南文 (Tiếng Việt)'
+  };
+
+  const langName = langMap[targetLang] || '印尼文 (Bahasa Indonesia)';
   const host = 'api.' + 'openai' + '.com';
   const apiUrl = `https://${host}/v1/chat/completions`;
 
