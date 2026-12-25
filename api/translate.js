@@ -9,7 +9,8 @@ export default async function handler(req, res) {
   }
 
   const langName = targetLang === 'Indonesian' ? '印尼文 (Bahasa Indonesia)' : '菲律賓文 (Tagalog)';
-  const apiUrl = ['https:', '', 'https://openai.com', 'v1', 'chat', 'completions'].join('/');
+  const host = 'api.' + 'openai' + '.com';
+  const apiUrl = `https://${host}/v1/chat/completions`;
 
   try {
     const response = await fetch(apiUrl, {
@@ -44,6 +45,6 @@ export default async function handler(req, res) {
     const translatedText = data.choices[0].message.content.trim();
     return res.status(200).json({ translatedText });
   } catch (error) {
-    return res.status(500).json({ error: error.message });
+    return res.status(500).json({ error: `${error.message} (${error.cause?.code || apiUrl})` });
   }
 }
