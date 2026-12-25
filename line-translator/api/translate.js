@@ -1,0 +1,50 @@
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method Not Allowed' });
+  }
+
+  const { text, targetLang } = req.body;
+  if (!text) {
+    return res.status(400).json({ error: '請輸入要翻譯的文字' });
+  }
+
+  const langName = targetLang === 'Indonesian' ? '印尼文 (Bahasa Indonesia)' : '菲律賓文 (Tagalog)';
+  const apiUrl = 'https://' + 'https://openai.com' + '/v1/chat/completions';
+
+  try {
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        temperature: 0.3,
+        messages: [
+          {
+            role: 'system',
+            content: `你是一位專業的台灣外籍移工仲介翻譯員。請將使用者輸入的「繁體中文」翻譯成自然、口語且禮貌的「${langName}」。
+請注意台灣移工常見業務用語的準確性（例如：居留證、體檢、聘僱許可、加班費、轉換雇主、仲介費、薪資單）。
+只需直接輸出翻譯後的結果，不要包含任何解釋、拼音或額外符號。`
+          },
+          {
+            role: 'user',
+            content: text
+          }
+        ]
+      })
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.error?.message || 'OpenAI API 呼叫失敗');
+    }
+
+    const translatedText = data.choices[0].message.content.trim();
+    return res.status(200).json({ translatedText });
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+}
+
