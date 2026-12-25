@@ -3,57 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>仲介多國語言翻譯小幫手</title>
-  <meta property="og:title" content="仲介多國語言翻譯小幫手" />
-  <meta property="og:description" content="支援語音與文字輸入，一鍵翻譯印尼文、英文、菲律賓文、泰國文、越南文並傳送至聊天室" />
+  <title>仲介多國語言雙向翻譯器</title>
+  <meta property="og:title" content="仲介多國語言雙向翻譯器 / Penerjemah" />
+  <meta property="og:description" content="點擊開啟雙向語音文字翻譯（中文 ↔ 印尼/英/菲/泰/越）" />
   <meta property="og:type" content="website" />
   <script>
     document.write('<scr' + 'ipt src="https://' + 'static.line-scdn.net' + '/liff/edge/2/sdk.js"></scr' + 'ipt>');
   </script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; background: #f4f6f8; margin: 0; }
-    .lang-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .lang-btn { flex: 1 1 30%; padding: 10px 6px; font-size: 15px; border: 2px solid #06C755; background: white; color: #06C755; border-radius: 8px; cursor: pointer; font-weight: bold; text-align: center; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 14px; background: #f4f6f8; margin: 0; }
+    .mode-group { display: flex; gap: 8px; margin-bottom: 12px; background: #e0e4e8; padding: 4px; border-radius: 10px; }
+    .mode-btn { flex: 1; padding: 10px; font-size: 15px; border: none; background: transparent; color: #555; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .mode-btn.active { background: #1a73e8; color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+    .lang-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .lang-btn { flex: 1 1 30%; padding: 9px 4px; font-size: 14px; border: 2px solid #06C755; background: white; color: #06C755; border-radius: 8px; cursor: pointer; font-weight: bold; text-align: center; }
     .lang-btn.active { background: #06C755; color: white; }
-    textarea { width: 100%; height: 100px; padding: 12px; font-size: 16px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; resize: none; }
-    .action-btn { width: 100%; padding: 14px; font-size: 17px; border: none; border-radius: 8px; margin-top: 10px; cursor: pointer; font-weight: bold; }
+    .tool-bar { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+    .paste-btn { background: #fff; border: 1px solid #ccc; padding: 5px 10px; border-radius: 6px; font-size: 13px; color: #333; cursor: pointer; }
+    textarea { width: 100%; height: 95px; padding: 12px; font-size: 16px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; resize: none; }
+    .action-btn { width: 100%; padding: 13px; font-size: 16px; border: none; border-radius: 8px; margin-top: 10px; cursor: pointer; font-weight: bold; }
     #translateBtn { background: #1a73e8; color: white; }
     #translateBtn:disabled { background: #9aa0a6; }
-    #sendBtn { background: #06C755; color: white; display: none; }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    #sendBtn { flex: 2; background: #06C755; color: white; display: none; margin-top: 0; }
+    #copyBtn { flex: 1; background: #5f6368; color: white; display: none; margin-top: 0; }
     #previewBox { background: white; padding: 14px; border-radius: 8px; margin-top: 12px; border-left: 4px solid #06C755; white-space: pre-wrap; display: none; font-size: 15px; line-height: 1.5; color: #333; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
   </style>
 </head>
 <body>
 
+  <!-- 雙向模式切換 -->
+  <div class="mode-group">
+    <button class="mode-btn active" id="modeToForeign" onclick="setDirection('toForeign')">🇹🇼 中文 ➔ 外文</button>
+    <button class="mode-btn" id="modeToChinese" onclick="setDirection('toChinese')">🌏 外文 ➔ 中文 (Reply)</button>
+  </div>
+
+  <!-- 語言選擇 -->
   <div class="lang-group">
     <button class="lang-btn active" onclick="setLang('Indonesian', this)">🇮🇩 印尼文</button>
     <button class="lang-btn" onclick="setLang('English', this)">🇺🇸 英文</button>
-    <button class="lang-btn" onclick="setLang('Tagalog', this)">🇵🇭 菲律賓文</button>
+    <button class="lang-btn" onclick="setLang('Tagalog', this)">🇵🇭 菲律賓</button>
     <button class="lang-btn" onclick="setLang('Thai', this)">🇹🇭 泰國文</button>
     <button class="lang-btn" onclick="setLang('Vietnamese', this)">🇻🇳 越南文</button>
   </div>
 
-  <textarea id="chineseInput" placeholder="請輸入中文，或點擊鍵盤麥克風直接講話..."></textarea>
-  <button id="translateBtn" class="action-btn" onclick="doTranslate()">產生翻譯預覽</button>
+  <div class="tool-bar">
+    <button class="paste-btn" onclick="pasteAndTranslate()">📋 貼上並直接翻譯</button>
+  </div>
+
+  <textarea id="textInput" placeholder="請輸入中文，或點擊鍵盤麥克風直接講話..."></textarea>
+  <button id="translateBtn" class="action-btn" onclick="doTranslate()">產生翻譯預覽 (Translate)</button>
 
   <div id="previewBox"></div>
-  <button id="sendBtn" class="action-btn" onclick="sendToChat()">傳送到聊天室</button>
+  <div class="btn-row">
+    <button id="copyBtn" class="action-btn" onclick="copyText()">複製文字</button>
+    <button id="sendBtn" class="action-btn" onclick="sendToChat()">傳送到聊天室 (Send)</button>
+  </div>
 
   <script>
+    let direction = 'toForeign';
     let targetLang = 'Indonesian';
     let finalMessage = '';
 
     const MY_LIFF_ID = "2013414719-InVWX9V7";
 
     window.onload = function() {
-      if (typeof liff === 'undefined') {
-        alert("LINE SDK 載入失敗，請檢查網路連線");
-        return;
+      if (typeof liff !== 'undefined') {
+        liff.init({ liffId: MY_LIFF_ID }).catch(err => console.error(err));
       }
-      liff.init({ liffId: MY_LIFF_ID }).catch(err => {
-        alert("LIFF 初始化失敗，請確認 LIFF ID 是否正確：" + err);
-      });
     };
+
+    function setDirection(dir) {
+      direction = dir;
+      document.getElementById('modeToForeign').classList.toggle('active', dir === 'toForeign');
+      document.getElementById('modeToChinese').classList.toggle('active', dir === 'toChinese');
+      const input = document.getElementById('textInput');
+      input.placeholder = dir === 'toForeign'
+        ? "請輸入中文，或點擊鍵盤麥克風直接講話..."
+        : "貼上移工訊息，或請移工直接輸入/語音講母語...";
+    }
 
     function setLang(lang, btn) {
       targetLang = lang;
@@ -61,9 +89,20 @@
       btn.classList.add('active');
     }
 
+    async function pasteAndTranslate() {
+      try {
+        const clipText = await navigator.clipboard.readText();
+        if (!clipText) return alert("剪貼簿內沒有文字");
+        document.getElementById('textInput').value = clipText;
+        doTranslate();
+      } catch (e) {
+        alert("請長按輸入框手動選擇「貼上」");
+      }
+    }
+
     async function doTranslate() {
-      const text = document.getElementById('chineseInput').value.trim();
-      if (!text) return alert("請先輸入或說出中文！");
+      const text = document.getElementById('textInput').value.trim();
+      if (!text) return alert("請先輸入或貼上文字！");
 
       const btn = document.getElementById('translateBtn');
       btn.innerText = "AI 翻譯中...";
@@ -73,7 +112,7 @@
         const res = await fetch('/api/translate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: text, targetLang: targetLang })
+          body: JSON.stringify({ text: text, targetLang: targetLang, direction: direction })
         });
         const data = await res.json();
 
@@ -85,12 +124,19 @@
         preview.innerText = finalMessage;
         preview.style.display = 'block';
         document.getElementById('sendBtn').style.display = 'block';
+        document.getElementById('copyBtn').style.display = 'block';
       } catch (e) {
         alert("發生錯誤：" + e.message);
       } finally {
-        btn.innerText = "重新翻譯";
+        btn.innerText = "重新翻譯 (Translate)";
         btn.disabled = false;
       }
+    }
+
+    function copyText() {
+      navigator.clipboard.writeText(finalMessage).then(() => {
+        alert("已複製雙語內容！");
+      });
     }
 
     function sendToChat() {
