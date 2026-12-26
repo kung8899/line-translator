@@ -39,7 +39,7 @@ ${domainGlossary}
 只需直接輸出翻譯後的結果，不要包含任何解釋、拼音或額外符號。`;
 
   const host = 'generativelanguage.' + 'googleapis' + '.com';
-  const apiUrl = `https://${host}/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+  const apiUrl = `https://${host}/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
 
   try {
     const response = await fetch(apiUrl, {
